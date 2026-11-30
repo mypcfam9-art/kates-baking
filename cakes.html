@@ -19,6 +19,25 @@ footer{text-align:center;padding:28px;background:var(--cocoa);color:#e9dfd3;font
 @media(max-width:850px){.cake-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kids-card img{height:300px}}
 @media(max-width:560px){.kids-section{grid-template-columns:1fr;padding-inline:16px}.cake-grid{grid-template-columns:1fr 1fr;gap:12px}.cake-card img{height:145px}.cake-card div{padding:12px}.cake-card h3{font-size:17px}.kids-card img{height:300px}}
 @media(max-width:380px){.cake-grid{grid-template-columns:1fr}}
+
+.cart-nav{border:1px solid var(--accent);border-radius:30px;padding:9px 14px}
+.add-cart{display:block;margin-top:16px;padding:12px 18px!important;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+#order-cart{max-width:900px;margin:30px auto 75px;padding:32px 24px;background:#fffaf2;border:1px solid var(--line);box-shadow:0 18px 45px #3c211b12}
+#order-cart h2{font:500 clamp(28px,4vw,40px) "Playfair Display",Georgia,serif;color:var(--cocoa);text-align:center;margin:0 0 8px}
+.cart-note{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;margin:0 auto 24px}
+.cart-empty{text-align:center;color:var(--muted);font-size:13px;padding:22px}
+.cart-row{display:grid;grid-template-columns:1fr auto auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+.cart-row strong{color:var(--cocoa)}
+.qty-controls{display:flex;align-items:center;gap:8px}
+.qty-controls button,.remove-item{padding:6px 10px!important;font-size:12px;cursor:pointer}
+.cart-total{display:flex;justify-content:space-between;padding:20px 0;font-weight:700;color:var(--cocoa);font-size:18px}
+.order-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.order-fields label{display:grid;gap:7px;color:var(--brown);font-size:12px}
+.order-fields input,.order-fields select,.order-fields textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fffdf8;font:inherit;color:var(--ink)}
+.order-fields .full{grid-column:1/-1}
+.order-submit{width:100%;margin-top:18px;cursor:pointer}
+@media(max-width:600px){.cart-row{grid-template-columns:1fr auto;gap:8px}.cart-row .qty-controls{grid-column:1}.cart-row .remove-item{grid-column:2;grid-row:2}.order-fields{grid-template-columns:1fr}.order-fields .full{grid-column:auto}}
+
 </style>
 <style id="kates-unified-theme">
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
@@ -48,7 +67,7 @@ img{max-width:100%}
 </head>
 <body>
 <header><h1>Kates Baking</h1><p>Catering &amp; Supplies Trade Enterprise (PTY) LTD</p></header>
-<nav><a href="index.html">Home</a><a href="product.html">Products</a><a href="#kids-cakes">Kids Cakes</a><a href="#cake-collection">Cake Collection</a><a href="contact.html">Contact</a></nav>
+<nav><a href="index.html">Home</a><a href="product.html">Products</a><a href="#kids-cakes">Kids Cakes</a><a href="#cake-collection">Cake Collection</a><a href="#order-cart" class="cart-nav">My Cart (<span id="cart-count">0</span>)</a><a href="contact.html">Contact</a></nav>
 <main>
 <div class="intro"><h2>Explore All Cakes</h2><p>Find a beautiful cake for every celebration and special moment.</p></div>
 <section class="kids-section" id="kids-cakes">
@@ -56,11 +75,11 @@ img{max-width:100%}
 <p class="section-desc">Fun, colourful cakes made to make little celebrations extra special.</p>
 <article class="kids-card">
 <img src="kids-mickey-cake.jpg" alt="Pink Mickey Mouse themed children's birthday cake">
-<div class="kids-info"><h3>Mickey Mouse Kids Cake</h3><p>A playful pink birthday cake decorated with Mickey Mouse details and colourful balloons.</p><span class="price">R650</span></div>
+<div class="kids-info"><h3>Mickey Mouse Kids Cake</h3><p>A playful pink birthday cake decorated with Mickey Mouse details and colourful balloons.</p><span class="price">R650</span><button class="add-cart" type="button" data-name="Mickey Mouse Kids Cake" data-price="650">Add to Cart</button></div>
 </article>
 <article class="kids-card">
 <img src="kids-paw-patrol-cake.jpg" alt="PAW Patrol celebration cake with coral-red buttercream piping">
-<div class="kids-info"><h3>PAW Patrol Celebration Cake</h3><p>Custom handcrafted cake with smooth white buttercream, coral-red vintage piping, delicate sugar pearls and PAW Patrol character toppers. Freshly baked to order for your little hero.</p><span class="price">R650</span></div>
+<div class="kids-info"><h3>PAW Patrol Celebration Cake</h3><p>Custom handcrafted cake with smooth white buttercream, coral-red vintage piping, delicate sugar pearls and PAW Patrol character toppers. Freshly baked to order for your little hero.</p><span class="price">R650</span><button class="add-cart" type="button" data-name="PAW Patrol Celebration Cake" data-price="650">Add to Cart</button></div>
 </article>
 </section>
 <section class="collection-section" id="cake-collection">
@@ -122,6 +141,75 @@ img{max-width:100%}
 
 </section>
 </main>
+
+<section id="order-cart">
+<h2>Your Order</h2>
+<p class="cart-note">Add your selected cakes here, adjust quantities, then prepare your order email. We will confirm availability, collection or delivery, and payment with you.</p>
+<div id="cart-items"><p class="cart-empty">Your cart is empty. Add one of our Kids Cakes to get started.</p></div>
+<div class="cart-total"><span>Order total</span><span id="cart-total">R0</span></div>
+<form id="order-form">
+<div class="order-fields">
+<label>Your name<input id="order-name" required placeholder="Full name"></label>
+<label>Email address<input id="order-email" type="email" required placeholder="you@example.com"></label>
+<label>Phone number<input id="order-phone" type="tel" required placeholder="Your contact number"></label>
+<label>Preferred date<input id="order-date" type="date" required></label>
+<label class="full">Collection or delivery
+<select id="order-method" required><option value="">Please choose</option><option>Collection</option><option>Delivery (arrangement to be confirmed)</option></select></label>
+<label class="full">Additional notes<textarea id="order-notes" rows="3" placeholder="Theme, colours or any special requests (optional)"></textarea></label>
+</div>
+<button class="order-submit" type="submit">Prepare Order Email</button>
+</form>
+<p class="cart-note">This opens your email app with your order details. Please press Send in your email app to submit the order.</p>
+</section>
+
 <footer>Midrand, Johannesburg · Serving Midrand and surrounding areas<br>© 2026 Kates Baking Catering &amp; Supplies Trade Enterprise (PTY) LTD</footer>
+
+<script>
+(function(){
+  const KEY = "katesBakingCart";
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e) { cart = []; }
+  const money = n => "R" + Number(n).toLocaleString("en-ZA");
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(cart)); render(); };
+  function render(){
+    const count = cart.reduce((sum,item)=>sum+item.qty,0);
+    document.getElementById("cart-count").textContent = count;
+    const holder = document.getElementById("cart-items");
+    if(!cart.length){ holder.innerHTML = '<p class="cart-empty">Your cart is empty. Add one of our Kids Cakes to get started.</p>'; }
+    else {
+      holder.innerHTML = cart.map((item,index) => '<div class="cart-row"><strong>'+item.name+'</strong><span>'+money(item.price)+'</span><div class="qty-controls"><button type="button" data-action="minus" data-index="'+index+'" aria-label="Decrease quantity">−</button><span>'+item.qty+'</span><button type="button" data-action="plus" data-index="'+index+'" aria-label="Increase quantity">+</button></div><button type="button" class="remove-item" data-action="remove" data-index="'+index+'">Remove</button></div>').join("");
+    }
+    document.getElementById("cart-total").textContent = money(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
+  }
+  document.querySelectorAll(".add-cart").forEach(button => button.addEventListener("click",()=>{
+    const name=button.dataset.name, price=Number(button.dataset.price);
+    const existing=cart.find(item=>item.name===name);
+    if(existing) existing.qty++; else cart.push({name,price,qty:1});
+    save();
+    button.textContent="Added to Cart ✓";
+    setTimeout(()=>button.textContent="Add to Cart",1400);
+  }));
+  document.getElementById("cart-items").addEventListener("click",event=>{
+    const button=event.target.closest("button[data-action]");
+    if(!button) return;
+    const i=Number(button.dataset.index), action=button.dataset.action;
+    if(action==="plus") cart[i].qty++;
+    if(action==="minus") cart[i].qty--;
+    if(action==="remove" || cart[i].qty<=0) cart.splice(i,1);
+    save();
+  });
+  document.getElementById("order-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    if(!cart.length){ alert("Please add a cake to your cart first."); return; }
+    const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+    const lines=cart.map(item=>item.name+" x "+item.qty+" — "+money(item.price*item.qty)).join("\n");
+    const details="Customer: "+document.getElementById("order-name").value+"\nEmail: "+document.getElementById("order-email").value+"\nPhone: "+document.getElementById("order-phone").value+"\nPreferred date: "+document.getElementById("order-date").value+"\nCollection/delivery: "+document.getElementById("order-method").value+"\n\nORDER\n"+lines+"\n\nTotal: "+money(total)+"\n\nAdditional notes: "+document.getElementById("order-notes").value;
+    const subject=encodeURIComponent("Cake order enquiry — Kates Baking");
+    window.location.href="mailto:info.kbcstradeenterprise@gmail.com?subject="+subject+"&body="+encodeURIComponent(details);
+  });
+  render();
+})();
+</script>
+
 </body>
 </html>
