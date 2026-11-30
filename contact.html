@@ -293,6 +293,31 @@
 			}
 		}
 	</style>
+<style id="kates-unified-theme">
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--paper:#f4f0e7;--ink:#27231f;--muted:#82796e;--brown:#553322;--cocoa:#3c211b;--line:#d8d0c3;--accent:#bd817a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0!important;background:var(--paper)!important;color:var(--ink)!important;font-family:'DM Sans',sans-serif!important}
+header,body>header{background:rgba(244,240,231,.96)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important}
+header h1,header h2,h1,h2,h3,.brand,.logo{font-family:'Playfair Display',Georgia,serif!important;color:var(--cocoa)!important}
+nav{background:rgba(244,240,231,.96)!important;border-color:var(--line)!important;backdrop-filter:blur(14px);z-index:20}
+nav a{color:var(--brown)!important;border-radius:30px;transition:.25s}
+nav a:hover,nav a[aria-current="page"]{color:var(--accent)!important;border-color:var(--accent)!important}
+a{transition:color .25s}
+button,.btn,.send-button,.nav-cta,.pill{background:var(--cocoa)!important;color:#fffaf2!important;border:0!important;border-radius:30px!important;padding:14px 22px!important;transition:.3s!important}
+button:hover,.btn:hover,.send-button:hover,.nav-cta:hover,.pill:hover{background:var(--accent)!important;transform:translateY(-3px)}
+footer{background:var(--cocoa)!important;color:#f4f0e7!important}
+section,.panel,.form-panel,.kids-card,.cake-card,.product-box,.contact-item{border-color:var(--line)!important}
+.panel,.form-panel,.kids-card,.cake-card,.product-box,.contact-item{background:#fffaf2!important;box-shadow:0 18px 45px #3c211b12!important;border-radius:4px!important}
+p{color:var(--muted)}
+input,select,textarea{border:1px solid var(--line)!important;border-radius:3px!important;background:#fffdf8!important;color:var(--ink)!important;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #d9b8a9!important;border-color:var(--accent)!important}
+.eyebrow,.kicker,.tag,.section-title,.price,.kids-cakes-section h2{color:var(--accent)!important}
+.hero,.intro,.products,.contact-wrap,.collections{background:transparent!important}
+img{max-width:100%}
+@media(max-width:760px){nav{position:sticky;top:0;flex-wrap:wrap;justify-content:center;margin-top:0!important}}
+</style>
 </head>
 
 <body>
