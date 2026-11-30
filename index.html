@@ -78,6 +78,13 @@ body{perspective:1400px}
 @media(max-width:760px){.intro-art img{transform:translateZ(35px) rotateY(-6deg)}.product-photo{transform:none}.product:hover .product-photo{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.story-end:before,.story-end:after{animation:none}}
 
+
+.photo-cake{width:min(38vw,450px);height:min(62vh,520px);display:grid;place-items:center;transform:translateY(0);filter:drop-shadow(0 28px 24px #3a291c30)}
+.photo-cake img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:8px;box-shadow:0 22px 45px #3a291c25;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.photo-cake img:hover{transform:scale(1.025)}
+.sticky-stage[data-step="3"] .photo-cake img{transform:scale(1.035)}
+@media(max-width:760px){.photo-cake{width:min(75vw,350px);height:36vh}.photo-cake img{object-fit:cover}}
+
 </style>
 </head>
 <body>
@@ -95,7 +102,7 @@ body{perspective:1400px}
 <section class="story" id="story">
  <div class="story-intro"><div class="kicker">Made by Kates</div><h2>Good things<br>take a little layering.</h2><p>From the first ingredients to the final finishing touch, every order is prepared with care and attention.</p></div>
  <div class="story-grid">
-  <div class="sticky-stage" id="stage" data-step="0"><div class="stage-bg"></div><div class="stage-caption">One little cake. Layer by layer.</div><div class="stage-ingredient one">quality ingredients</div><div class="stage-ingredient two">careful preparation</div><div class="stage-ingredient three">beautiful finishing touches</div><div class="cake-visual"><div class="plate"></div><div class="cake-base"></div><div class="cream-layer"></div><div class="top-layer"></div><div class="chocolate"></div><div class="berry"></div></div></div>
+  <div class="sticky-stage" id="stage" data-step="0"><div class="stage-bg"></div><div class="stage-caption">One little cake. Layer by layer.</div><div class="stage-ingredient one">quality ingredients</div><div class="stage-ingredient two">careful preparation</div><div class="stage-ingredient three">beautiful finishing touches</div><div class="cake-visual photo-cake"><img src="https://images.unsplash.com/photo-1763301213080-3bd57e0dbe96?auto=format&fit=crop&w=1000&q=90" alt="Real layered celebration cake finished with fresh berries and chocolate shavings"></div></div>
   <div class="steps">
    <article class="step" data-step="0"><div class="step-number">01 / THE CAKE BASE</div><h3>A simple<br>cake base.</h3><p>Every beautiful creation begins with a soft, freshly baked cake base.</p><div class="micro">Quality comes first.</div></article>
    <article class="step" data-step="1"><div class="step-number">02 / THE CREAM</div><h3>A soft<br>cream centre.</h3><p>A smooth, delicate cream layer brings softness and balance to every bite.</p><div class="micro">Thoughtful preparation.</div></article>
